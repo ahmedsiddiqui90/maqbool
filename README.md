@@ -1,6 +1,7 @@
 # Maqbool: AI lead closer for real estate / car dealers
 
 Replies to new leads within a minute, qualifies budget and timeline, follows up, and books site visits or test drives.
+
 ![Demo: ask for a car, confirm a booking, and see the lead in the staff dashboard](docs/demo.gif)
 
 *Recorded from the running app with the scripted offline model (`MOCK_LLM=1`) and sample listings.*
