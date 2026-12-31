@@ -1,6 +1,10 @@
 # Maqbool: AI lead closer for real estate / car dealers
 
 Replies to new leads within a minute, qualifies budget and timeline, follows up, and books site visits or test drives.
+![Demo: ask for a car, confirm a booking, and see the lead in the staff dashboard](docs/demo.gif)
+
+*Recorded from the running app with the scripted offline model (`MOCK_LLM=1`) and sample listings.*
+
 Built for the AI-4016 Agentic AI hackathon (track 3: DealCloser). Model: `claude-haiku-5-5`.
 
 ## Live links
@@ -8,8 +12,8 @@ Built for the AI-4016 Agentic AI hackathon (track 3: DealCloser). Model: `claude
 |---|---|
 | **Website** (customer chat + staff dashboard at `/staff`) | https://maqbool-web.onrender.com |
 | **Agent API** | https://maqbool.onrender.com (`GET /health`, `POST /chat`) |
-| **Demo video** | _TODO: add YouTube (unlisted) link_ |
-| **Demo GIF** | _TODO: add `docs/demo.gif`_ |
+| **Demo video** | [Download the film, with sound](docs/maqbool-film.mp4?raw=true) (88 seconds). _TODO: add YouTube (unlisted) link_ |
+| **Demo GIF** | [`docs/demo.gif`](docs/demo.gif) |
 | **Paper canvas photo** | _TODO: add Drive link_ |
 
 Hosting: API on Render (Docker, free tier), website on Render (static site), Postgres on Neon

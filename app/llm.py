@@ -1,4 +1,5 @@
 """Model factory. MOCK_LLM=1 swaps in a scripted offline model so UI/tests cost $0."""
+import json
 import os
 import re
 
@@ -40,6 +41,18 @@ class MockChat(BaseChatModel):
     def _call(name: str, args: dict) -> AIMessage:
         return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": f"call_{name}"}])
 
+    @staticmethod
+    def _describe(content: str) -> str:
+        """Search results as sentences, so the offline demo never shows raw JSON."""
+        try:
+            rows = json.loads(content)
+        except ValueError:
+            return "Here are some options in PKR: " + content[:260]
+        if not isinstance(rows, list) or not rows:
+            return "I could not find a match."
+        lines = [f"- {r['title']} in {r['city']}, PKR {r['price']:,} ({r['id']})" for r in rows[:3]]
+        return "Here are some options:\n\n" + "\n".join(lines)
+
     def _respond(self, messages) -> AIMessage:
         last = messages[-1]
         if isinstance(last, ToolMessage):
@@ -49,10 +62,10 @@ class MockChat(BaseChatModel):
             if c.startswith("Not confirmed"):
                 return AIMessage(content="No problem, I have not booked anything.")
             if c.startswith("POLICY"):
-                return AIMessage(content="According to our policy [1]: " + c.split("\n\n", 1)[-1][:160])
+                return AIMessage(content="According to our policy [1]: " + c.split("\n\n", 1)[-1][:160].rsplit("\n", 1)[0])
             if "Monthly installment" in c:
                 return AIMessage(content=c)
-            return AIMessage(content=("Here are some options in PKR: " + c[:260]) if c != "[]" else "I could not find a match.")
+            return AIMessage(content=self._describe(c))
         text = str(last.content)
         t = text.lower()
         system = next((str(m.content) for m in messages if isinstance(m, SystemMessage)), "")
